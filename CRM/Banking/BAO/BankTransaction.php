@@ -203,6 +203,9 @@ class CRM_Banking_BAO_BankTransaction extends CRM_Banking_DAO_BankTransaction {
     );
 
     $this->suggestion_objects[floor(100 * $suggestion->getProbability())][] = $suggestion;
+    // Keep the most probable suggestions first: auto-execution iterates this list
+    // and runs the first suggestion above its threshold.
+    krsort($this->suggestion_objects);
   }
 
   /**
